@@ -1,0 +1,27 @@
+model_big:
+  url: 'http://106.14.81.156/v1/'
+  model_name: 'deepseek-ai/DeepSeek-R1'
+  key: ''
+  timeout: 500
+  max_retries: 5
+  headers:
+    AI-BUSINESS-ID: 'ai_research_ins'
+    AI-APP-KEY: 'ZhiNengWenShu_EdianQianwen'
+    AI-SIGNATURE: '45F966C9A80EA30561FA253E04C5A567'
+  
+model_small:
+  url: 'http://36.150.165.83:30842/v1/'
+  model_name: 'Qwen3-32B'
+  key: ''
+  timeout: 500
+  max_retries: 5
+  headers:
+    AI-BUSINESS-ID: 'ai_research_ins'
+    AI-APP-KEY: 'ZhiNengWenShu_EdianQianwen'
+    AI-SIGNATURE: '48DF49097DA9587A662EB2892079EAC3'
+
+sql_server:
+  host: '36.150.165.76'
+  user: 'ckp'
+  password: '12345ckp'
+  database: 'test'

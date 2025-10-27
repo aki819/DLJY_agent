@@ -1,0 +1,363 @@
+[
+    {
+    "table_name": "shandong_power_trade_agent.dwd_rt_hour_load_pred",
+    "table_desc": "该表记录了山东电力交易系统中按小时汇总的各类负荷及价格预测数据，用于分析和预测电网实时负荷与电价变化趋势。包括直调负荷、地方电厂负荷、风电与光伏发电量、抽蓄功率等实际与预测值，以及日前和实时电价及其价差指标。",
+    "columns": [
+        {
+        "column_name": "datetime",
+        "column_desc": "时间字段，表示该条记录对应的具体时间（格式如YYYY-MM-DD HH:MM:SS）",
+        "column_type": "varchar(26)"
+        },
+        {
+        "column_name": "直调负荷_负荷",
+        "column_desc": "实际测得的直调电网负荷值，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "地方电厂_负荷",
+        "column_desc": "实际测得的地方电厂总负荷，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "联络线受电负荷_负荷",
+        "column_desc": "通过联络线从外部接入的受电负荷，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "风电_负荷",
+        "column_desc": "风电场的实时发电负荷值，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "光伏_负荷",
+        "column_desc": "光伏电站的实时发电负荷值，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "抽蓄_负荷",
+        "column_desc": "抽水蓄能电站的实时负荷（充放电功率），单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "直调负荷_负荷预测",
+        "column_desc": "预测的直调电网负荷值，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "地方电厂_负荷预测",
+        "column_desc": "预测的地方电厂负荷值，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "联络线受电负荷_负荷预测",
+        "column_desc": "预测的联络线受电负荷，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "风电_负荷预测",
+        "column_desc": "预测的风电发电量，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "光伏_负荷预测",
+        "column_desc": "预测的光伏发电量，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "自备机组_负荷预测",
+        "column_desc": "预测的自备电厂发电负荷值，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "试验机组_负荷预测",
+        "column_desc": "预测的试验性机组发电负荷，单位为兆瓦（MW）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "价差",
+        "column_desc": "实时价格与日前价格之间的差值，反映市场价格偏差情况",
+        "column_type": "double"
+        },
+        {
+        "column_name": "日前价格",
+        "column_desc": "日前市场电价，单位为元/兆瓦时（元/MWh）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "实时价格",
+        "column_desc": "实时市场电价，单位为元/兆瓦时（元/MWh）",
+        "column_type": "double"
+        },
+        {
+        "column_name": "价差_std",
+        "column_desc": "价差的标准化值（z-score），用于衡量价差的波动性",
+        "column_type": "double"
+        },
+        {
+        "column_name": "价差_k",
+        "column_desc": "价差的标准化系数或离群指标，用于识别极端价差情况",
+        "column_type": "double"
+        },
+        {
+        "column_name": "日前价格_std",
+        "column_desc": "日前价格的标准化值（z-score），表示相对均值的偏差程度",
+        "column_type": "double"
+        },
+        {
+        "column_name": "实时价格_std",
+        "column_desc": "实时价格的标准化值（z-score），表示相对均值的偏差程度",
+        "column_type": "double"
+        }
+    ]
+    },
+    {
+        "table_name": "shandong_power_trade_agent.pred_weather",
+        "table_desc": "该表记录了基于Open-Meteo气象预测接口生成的逐小时天气预报(预测)数据，涵盖温度、湿度、气压、云量、风速风向、辐射强度、降水量等关键气象要素。",
+        "columns": [
+          {
+            "column_name": "datetime",
+            "column_desc": "天气数据对应的时间戳（精确到微秒），表示该小时的预测时间点",
+            "column_type": "datetime(6)"
+          },
+          {
+            "column_name": "temperature_2m",
+            "column_desc": "距地面2米高度的气温，单位为摄氏度（°C）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "relative_humidity_2m",
+            "column_desc": "距地面2米高度的相对湿度，单位为百分比（%）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "surface_pressure",
+            "column_desc": "地表气压，单位为百帕（hPa）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "cloud_cover",
+            "column_desc": "云量覆盖比例，表示天空被云层覆盖的百分比（0-100%）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_speed_10m",
+            "column_desc": "距地面10米高度的风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_10m",
+            "column_desc": "距地面10米高度的风向，单位为度（°），0°表示北风，顺时针增加",
+            "column_type": "double"
+          },
+          {
+            "column_name": "shortwave_radiation",
+            "column_desc": "短波总辐射，表示地表接收到的太阳总辐射强度，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "direct_radiation",
+            "column_desc": "地表直接辐射强度，指未被散射的太阳直射辐射，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "diffuse_radiation",
+            "column_desc": "地表散射辐射强度，表示经过大气散射后到达地面的太阳辐射，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "direct_normal_irradiance",
+            "column_desc": "法向直接辐照度（DNI），表示垂直于太阳方向的直接辐射强度，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "global_tilted_irradiance",
+            "column_desc": "倾斜面总辐照度（GTI），表示在一定倾角下接收到的总太阳辐射，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "precipitation",
+            "column_desc": "总降水量（包括雨和雪），单位为毫米（mm）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "rain",
+            "column_desc": "降雨量（不含雪），单位为毫米（mm）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "snowfall",
+            "column_desc": "降雪量，单位为毫米（mm）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_speed_80m",
+            "column_desc": "距地面80米高度的风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_80m",
+            "column_desc": "距地面80米高度的风向，单位为度（°）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_speed_120m",
+            "column_desc": "距地面120米高度的风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_120m",
+            "column_desc": "距地面120米高度的风向，单位为度（°）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_speed_180m",
+            "column_desc": "距地面180米高度的风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_180m",
+            "column_desc": "距地面180米高度的风向，单位为度（°）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_speed_100m",
+            "column_desc": "距地面100米高度的风速（常用于风电预测），单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_100m",
+            "column_desc": "距地面100米高度的风向，单位为度（°）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "air_density",
+            "column_desc": "空气密度，单位为千克/立方米（kg/m³），用于风能功率计算",
+            "column_type": "double"
+          },
+          {
+            "column_name": "city",
+            "column_desc": "城市名称，表示该气象数据所属的地理位置",
+            "column_type": "varchar(255)"
+          }
+        ]
+      },
+      {
+        "table_name": "shandong_power_trade_agent.real_weather",
+        "table_desc": "该表记录了山东地区各城市的**实测逐小时气象数据**，来源于实际观测或监测设备，用于反映真实的天气状况。数据包括气温、湿度、气压、云量、风速风向、辐射强度及空气密度等关键指标。",
+        "columns": [
+          {
+            "column_name": "datetime",
+            "column_desc": "天气观测时间（精确到微秒），表示该小时的实测时间点",
+            "column_type": "datetime(6)"
+          },
+          {
+            "column_name": "temperature_2m",
+            "column_desc": "距地面2米高度的实测气温，单位为摄氏度（°C）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "relative_humidity_2m",
+            "column_desc": "距地面2米高度的实测相对湿度，单位为百分比（%）",
+            "column_type": "int"
+          },
+          {
+            "column_name": "surface_pressure",
+            "column_desc": "地表实测气压，单位为百帕（hPa）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "cloud_cover",
+            "column_desc": "实测云量覆盖比例，表示天空被云层覆盖的百分比（0-100%）",
+            "column_type": "int"
+          },
+          {
+            "column_name": "wind_speed_10m",
+            "column_desc": "距地面10米高度的实测风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_10m",
+            "column_desc": "距地面10米高度的实测风向，单位为度（°），0°表示北风，顺时针增加",
+            "column_type": "int"
+          },
+          {
+            "column_name": "shortwave_radiation",
+            "column_desc": "实测短波总辐射，表示地表接收到的太阳总辐射强度，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "direct_radiation",
+            "column_desc": "实测地表直接辐射强度，指未被散射的太阳直射辐射，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "diffuse_radiation",
+            "column_desc": "实测地表散射辐射强度，表示经过大气散射后到达地面的太阳辐射，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "direct_normal_irradiance",
+            "column_desc": "实测法向直接辐照度（DNI），表示垂直于太阳方向的直接辐射强度，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "global_tilted_irradiance",
+            "column_desc": "实测倾斜面总辐照度（GTI），表示在一定倾角下接收到的总太阳辐射，单位为瓦/平方米（W/m²）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_speed_80m",
+            "column_desc": "距地面80米高度的实测风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_80m",
+            "column_desc": "距地面80米高度的实测风向，单位为度（°）",
+            "column_type": "int"
+          },
+          {
+            "column_name": "wind_speed_120m",
+            "column_desc": "距地面120米高度的实测风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_120m",
+            "column_desc": "距地面120米高度的实测风向，单位为度（°）",
+            "column_type": "int"
+          },
+          {
+            "column_name": "wind_speed_180m",
+            "column_desc": "距地面180米高度的实测风速，单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_180m",
+            "column_desc": "距地面180米高度的实测风向，单位为度（°）",
+            "column_type": "int"
+          },
+          {
+            "column_name": "wind_speed_100m",
+            "column_desc": "距地面100米高度的实测风速（常用于风电场功率校验），单位为米/秒（m/s）",
+            "column_type": "double"
+          },
+          {
+            "column_name": "wind_direction_100m",
+            "column_desc": "距地面100米高度的实测风向，单位为度（°）",
+            "column_type": "int"
+          },
+          {
+            "column_name": "air_density",
+            "column_desc": "实测空气密度，单位为千克/立方米（kg/m³），可用于计算风能转换效率",
+            "column_type": "double"
+          },
+          {
+            "column_name": "city",
+            "column_desc": "城市名称，表示该气象数据对应的地理位置",
+            "column_type": "varchar(255)"
+          }
+        ]
+      }
+      
+      
+
+]
